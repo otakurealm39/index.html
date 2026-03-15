@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise 🎂</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Poppins', sans-serif;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+color:white;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d88;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#surprise{
+display:none;
+}
+
+h1{
+font-size:55px;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 35px pink;}
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+font-size:25px;
+animation: float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* typing text */
+
+#message{
+font-size:22px;
+width:70%;
+margin:auto;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="start">
+
+<h2>Hey Aaduuu 👀</h2>
+<p>I made something special for you...</p>
+
+<button onclick="startSurprise()">Click For Surprise 🎁</button>
+
+</div>
+
+
+<div id="surprise">
+
+<h1>🎉 Happy Birthday Aaduuu 🎂</h1>
+
+<p id="message"></p>
+
+</div>
+
+
+<script>
+
+const text = "You are one of the most amazing people ever 💖. I hope today brings you lots of happiness, smiles and cake 🎂. Thank you for being such a sweet and special person. Stay happy always and keep shining ✨. Once again... Happy Birthday Aaduuu ❤️";
+
+let i = 0;
+
+function typeWriter(){
+if(i < text.length){
+document.getElementById("message").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+function startSurprise(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("surprise").style.display="block";
+
+typeWriter();
+createHearts();
+
+}
+
+
+function createHearts(){
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
